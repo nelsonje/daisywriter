@@ -11,13 +11,16 @@ For the design and roadmap, see [docs/PLAN.md](docs/PLAN.md); to make a release,
 [docs/releases](docs/releases/README.md).
 
 ## Status
-Phases 1, 2, 3 and 5 are done: read the template and spreadsheet, validate
-the merge, re-wrap the letters to the typewriter's margins, add typing errors
-with typewriter-style corrections if wanted, preview them, and print them from
-macOS (tested on the Swintec 1146 CMP) or on an emulated typewriter, from the
-command line or the window. Printing from Windows (phase 4) and the Windows
-installer (phase 6) are written and tested in CI, but not yet with the
-typewriter.
+Phases 1–10 are done: read the template and spreadsheet, validate the merge,
+re-wrap the letters to the typewriter's margins (including paper sizes from
+Word's page setup and sub-1-inch left margins), add typing errors with
+typewriter-style corrections if wanted, preview them, and print them from macOS
+or Windows (tested on the Swintec 1146 CMP, Swintec 1146 CM, and Olympia
+Electronic Compact 2 with both Prolific and Sabrent USB-to-parallel adapters)
+or on an emulated typewriter, from the command line or the window. Releases
+`v0.1.0`–`v0.1.7` ship the Windows installer (`.msi`) and Apple-silicon Mac
+app (`.dmg`); both are currently unsigned. See [docs/PLAN.md](docs/PLAN.md)
+§16.1 for remaining hardware checks.
 
 ## Install on Windows
 Download the `.msi` from the [latest release](https://github.com/nelsonje/daisywriter/releases)
@@ -32,7 +35,7 @@ To build it yourself on Windows:
 uv sync --group packaging
 uv run --group packaging pyinstaller packaging/daisywriter.spec --noconfirm
 dotnet tool install --global wix --version 5.0.2
-wix build packaging/daisywriter.wxs -arch x64 -wx -bindpath app=<full path to dist\daisywriter> -bindpath <full path to packaging> -d Version=0.1.0 -o daisywriter.msi
+wix build packaging/daisywriter.wxs -arch x64 -wx -bindpath app=<full path to dist\daisywriter> -bindpath <full path to packaging> -d Version=0.1.7 -o daisywriter.msi
 ```
 
 ## Install on a Mac
@@ -96,7 +99,7 @@ Useful options: `--profile olympia-electronic-compact-2`, `--today 2026-11-08`,
   ignored. Lines are re-wrapped to the typewriter's margins; only paragraph breaks and
   Shift+Enter line breaks are kept.
 - A line made only of blank fields (an empty `Address2`, say) is left out.
-- The letter body (for simulated typing errors, later) is found between "Dear ...," and the
+- The letter body (for simulated typing errors) is found between "Dear ...," and the
   closing ("Sincerely,"), or set explicitly with `{{body}}` ... `{{/body}}`.
 - Page headers/footers are ignored (letterhead is assumed pre-printed).
 
